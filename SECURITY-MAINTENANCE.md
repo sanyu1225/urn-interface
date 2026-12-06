@@ -29,3 +29,16 @@ advisories and the `elliptic` advisory on 2026-10-23 and authorized dismissing
 those four GitHub alerts with risk comments. The `braces` alert was dismissed
 because untrusted application input does not reach the build-time glob patterns.
 Dependency scanning remains enabled for new findings.
+
+## Review on 2026-12-07
+
+Next.js and eslint-config-next are aligned at 15.5.29. Scoped overrides update
+ws 7/8, cross-spawn 7, and terser 5 to their patched releases. ESLint uses
+file-entry-cache 8, which removes the obsolete rimraf/glob 7 dependency chain;
+both creating and reusing the ESLint cache were checked. minimatch was updated
+to 11.0.10 in the preceding commit.
+
+The full audit now reports only the four previously accepted findings in
+elliptic and stream-json listed above. No new findings were dismissed. Lint,
+production build, and local WebSocket echo checks passed; external wallets and
+blockchain transactions were not exercised.
